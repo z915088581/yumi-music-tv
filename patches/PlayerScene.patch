@@ -1,0 +1,44 @@
+--- a/smali/yumi/music/tv/PlayerScene.smali
++++ b/smali/yumi/music/tv/PlayerScene.smali
+@@ -2818,7 +2818,7 @@
+     :cond_1
+     const/16 v1, 0x16
+ 
+-    const/16 v4, 0x4e20
++    const/16 v4, 0x2710
+ 
+     const/16 v5, 0x15
+ 
+@@ -2827,7 +2827,7 @@
+     if-ne p1, v1, :cond_6
+ 
+     :cond_2
+-    const/4 v6, 0x4
++    const/16 v6, 0xc
+ 
+     if-lt p2, v6, :cond_6
+ 
+@@ -2880,12 +2880,12 @@
+ 
+     if-ne p1, v5, :cond_5
+ 
+-    const-string p1, "\u5feb\u9000 20 \u79d2"
++    const-string p1, "\u5feb\u9000 10 \u79d2"
+ 
+     goto :goto_3
+ 
+     :cond_5
+-    const-string p1, "\u5feb\u8fdb 20 \u79d2"
++    const-string p1, "\u5feb\u8fdb 10 \u79d2"
+ 
+     :goto_3
+     invoke-virtual {p2, p1}, Lyumi/music/tv/TvRoot;->toast(Ljava/lang/String;)V
+@@ -2981,7 +2981,7 @@
+     if-ne p1, v1, :cond_e
+ 
+     :cond_c
+-    const/4 v1, 0x6
++    const/16 v1, 0x7fff
+ 
+     if-lt p2, v1, :cond_e
+ 

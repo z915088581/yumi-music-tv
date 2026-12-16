@@ -1,0 +1,11 @@
+--- a/smali/yumi/music/tv/ImportParser.smali
++++ b/smali/yumi/music/tv/ImportParser.smali
+@@ -476,7 +476,7 @@
+ 
+     invoke-virtual {v4, v3}, Ljava/lang/StringBuilder;->append(I)Ljava/lang/StringBuilder;
+ 
+-    const-string v5, "&rn=100&encode=utf8&keyset=pl2012&identity=kuwo"
++    const-string v5, "&rn=100&encode=utf8&keyset=pl2012&identity=kuwo&pcmp4=1&vipver=MUSIC_9.1.1.2"
+ 
+     invoke-virtual {v4, v5}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+ 

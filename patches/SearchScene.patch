@@ -1,0 +1,131 @@
+--- a/smali/yumi/music/tv/SearchScene.smali
++++ b/smali/yumi/music/tv/SearchScene.smali
+@@ -305,6 +305,14 @@
+     return-void
+ .end method
+ 
++.method static synthetic access$120(Lyumi/music/tv/SearchScene;)Lyumi/music/tv/Focus$Zone;
++    .locals 0
++
++    iget-object p0, p0, Lyumi/music/tv/SearchScene;->input:Lyumi/music/tv/Focus$Zone;
++
++    return-object p0
++.end method
++
+ .method static synthetic access$200(Lyumi/music/tv/SearchScene;)I
+     .locals 0
+ 
+@@ -378,12 +386,70 @@
+ .end method
+ 
+ .method static synthetic access$900(Lyumi/music/tv/SearchScene;)Ljava/util/List;
+-    .locals 0
++    .locals 6
+ 
+-    .line 25
+-    iget-object p0, p0, Lyumi/music/tv/SearchScene;->songs:Ljava/util/List;
++    iget-object v0, p0, Lyumi/music/tv/SearchScene;->songs:Ljava/util/List;
+ 
+-    return-object p0
++    new-instance v1, Ljava/util/ArrayList;
++
++    invoke-direct {v1}, Ljava/util/ArrayList;-><init>()V
++
++    const/4 v2, 0x0
++
++    :alt_loop
++    invoke-interface {v0}, Ljava/util/List;->size()I
++
++    move-result v3
++
++    if-ge v2, v3, :alt_done
++
++    invoke-interface {v0, v2}, Ljava/util/List;->get(I)Ljava/lang/Object;
++
++    move-result-object v4
++
++    check-cast v4, Lyumi/music/tv/model/Song;
++
++    iget-object v5, v4, Lyumi/music/tv/model/Song;->name:Ljava/lang/String;
++
++    invoke-static {v5}, Lyumi/music/tv/Gray;->isAlt(Ljava/lang/String;)Z
++
++    move-result v5
++
++    if-nez v5, :alt_next
++
++    invoke-interface {v1, v4}, Ljava/util/List;->add(Ljava/lang/Object;)Z
++
++    :alt_next
++    add-int/lit8 v2, v2, 0x1
++
++    goto :alt_loop
++
++    :alt_done
++    invoke-interface {v0}, Ljava/util/List;->clear()V
++
++    invoke-interface {v0, v1}, Ljava/util/List;->addAll(Ljava/util/Collection;)Z
++
++    invoke-interface {v0}, Ljava/util/List;->size()I
++
++    move-result v2
++
++    new-instance v3, Ljava/lang/StringBuilder;
++
++    invoke-direct {v3}, Ljava/lang/StringBuilder;-><init>()V
++
++    const-string v4, "\u8fc7\u6ee4\u540e\u5269="
++
++    invoke-virtual {v3, v4}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
++
++    invoke-virtual {v3, v2}, Ljava/lang/StringBuilder;->append(I)Ljava/lang/StringBuilder;
++
++    invoke-virtual {v3}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
++
++    move-result-object v3
++
++    invoke-static {v3}, Lyumi/music/tv/YLog;->log(Ljava/lang/String;)V
++
++    return-object v0
+ .end method
+ 
+ .method private applyScope()V
+@@ -2572,7 +2638,7 @@
+ 
+     invoke-direct {v0, p0, v2}, Lyumi/music/tv/SearchScene$11;-><init>(Lyumi/music/tv/SearchScene;Landroid/widget/EditText;)V
+ 
+-    const-wide/16 v3, 0xc8
++    const-wide/16 v3, 0x320
+ 
+     invoke-virtual {v2, v0, v3, v4}, Landroid/widget/EditText;->postDelayed(Ljava/lang/Runnable;J)Z
+     :try_end_1
+@@ -2789,7 +2855,7 @@
+     .line 687
+     iget-object v0, p0, Lyumi/music/tv/SearchScene;->focus:Lyumi/music/tv/Focus;
+ 
+-    iget-object v2, p0, Lyumi/music/tv/SearchScene;->results:Lyumi/music/tv/Focus$Zone;
++    iget-object v2, p0, Lyumi/music/tv/SearchScene;->input:Lyumi/music/tv/Focus$Zone;
+ 
+     invoke-virtual {v0, v2, v1}, Lyumi/music/tv/Focus;->setActive(Lyumi/music/tv/Focus$Zone;I)V
+ 
+@@ -4111,6 +4177,8 @@
+ 
+     invoke-interface {v2, v1}, Ljava/util/List;->addAll(Ljava/util/Collection;)Z
+ 
++
++
+     .line 512
+     iput v4, p0, Lyumi/music/tv/SearchScene;->scope:I
+ 
+@@ -4123,9 +4191,9 @@
+     .line 515
+     iget-object v2, p0, Lyumi/music/tv/SearchScene;->focus:Lyumi/music/tv/Focus;
+ 
+-    iget-object v3, p0, Lyumi/music/tv/SearchScene;->results:Lyumi/music/tv/Focus$Zone;
++    iget-object v3, p0, Lyumi/music/tv/SearchScene;->input:Lyumi/music/tv/Focus$Zone;
+ 
+-    invoke-virtual {v2, v3, v4}, Lyumi/music/tv/Focus;->setActive(Lyumi/music/tv/Focus$Zone;I)V
++    invoke-virtual {v2, v3}, Lyumi/music/tv/Focus;->setActive(Lyumi/music/tv/Focus$Zone;)V
+ 
+     .line 516
+     iget-object v2, p0, Lyumi/music/tv/SearchScene;->tv:Lyumi/music/tv/TvRoot;
